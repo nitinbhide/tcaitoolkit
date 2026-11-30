@@ -58,6 +58,13 @@ The `filelist`, `detectchanges`, `detect_db`, and `dirlist` scripts, including t
 - Stop the entire repo-nav run immediately, including work delegated to subagents. Do not use partial output or continue generating or updating indexes, maps, or plans.
 - Report the failed script and command, the available error message or exit status, and that the run was stopped. Do not report the run as successful.
 - Do not repair, modify, or retry the authoritative script, switch to another platform's script, or create or use a substitute, workaround, or alternative command to perform its work. Leave resolution to the user before a new run.
+
+- The `dirlist` scripts are authoritative for generating the folder execution queue. 
+  - For single folder, no recursion, On Windows PowerShell: `./scripts/dirlist.ps1 <folder-path> <output-file>`
+  - For single folder, no recursion,  On Bash: `./scripts/dirlist.sh <folder-path> <output-file>`
+  - Entire hierarchy of given folder,  on Windows PowerShell`./scripts/dirlist.ps1 <folder-path> <output-file> -Recurse`
+  - Entire hierarchy of given folder,  on Bash: `./scripts/dirlist.sh <folder-path> <output-file> -Recurse`
+
 - If `dirlist.ps1` or `dirlist.sh` fails while generating the folder execution queue, do not construct or continue the queue using another command, manual scan, or derived inventory.
 
 - Use the inventory scripts (`filelist.ps1` / `filelist.sh`) as the **required** mechanism for producing the eligible-file count and file/folder inventory. Inventory scripts internally use the `rg` command. They generate a Markdown table listing repository files and sizes.
