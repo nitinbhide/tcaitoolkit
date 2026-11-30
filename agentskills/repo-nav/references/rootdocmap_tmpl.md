@@ -80,12 +80,14 @@ For a project-root overview that combines multiple DRFs, list each DRF's root in
     - Tags: [<tags>]
     - Database: [<include only when this file defines tables, views, or indexes; list only their names, never objects merely queried or used; omit this subsection when none are defined; do not include schemas or view definitions>]
     - TODO/FIXME/NOTE: <include only when there is a TODO/FIXME/NOTE>
+        - <Mardown List of TODO/FIXME/NOTE Items. Copy the actual item content from the `filename1`>
 
 - `<filename2>` : <one concise  paragraph summary/description.>
     - Size : <file size in bytes>
     - Tags: [<tags>]
     - Database: [<include only when this file defines tables, views, or indexes; list only their names, never objects merely queried or used; omit this subsection when none are defined; do not include schemas or view definitions>]
     - TODO/FIXME/NOTE: <include only when there is a TODO/FIXME/NOTE>
+        - <Mardown List of TODO/FIXME/NOTE Items. Copy the actual item content from the `filename2`>
 
 (Repeat for all files)
 
