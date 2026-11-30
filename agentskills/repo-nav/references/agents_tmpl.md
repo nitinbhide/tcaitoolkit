@@ -34,6 +34,8 @@ Use the repository navigation maps for the relevant DRF in this order:
 
 ## Additional Behavioral Requirements
 
+The file-selection checks below apply when using existing DOCMAPS to select files for a task. They do not apply while generating or updating DOCMAPS/navigation maps.
+
 ### Primary File Selection Must Be Docmaps‑Driven
 You must determine file relevance exclusively from DOCMAPS during the primary selection phase.
 
