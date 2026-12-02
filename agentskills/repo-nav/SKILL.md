@@ -149,16 +149,23 @@ The skill establishes one authoritative repository inventory using only the `fil
 - Use the templates defined in this skills `references/` folder only
 
 ### Template Usage
+- **Load templates just in time:** Treat template paths in this skill and its references as pointers, not instructions to read them at startup. Do not preload, batch-read, or inspect templates while discovering the repository or preparing a future step. Read only the specific template immediately before creating or updating the artifact that requires it; do not read templates for artifacts that will not be created or updated. Apply this rule to each agent and subagent, including when a template is mentioned in another reference or template. Pass the relevant path and this rule to subagents rather than loading or copying template contents into their instructions. Reuse a template already in the current agent's context; reread it only if needed.
 - **Root Index File (`DOCMAP.md`)**  
-  Must be generated using the template defined in `./references/rootdocmap_tmpl.md`
+  Must use `./references/rootdocmap_tmpl.md` when generating or updating a root index, after the merge pass.
 
 - **Folder Index Files (`docmap.md`)**  
-  Must be generated using the template defined in `./references/folderdocmap_tmpl.md`
+  Must use `./references/folderdocmap_tmpl.md` when generating or updating a folder index.
 
 - **Indexing Plan File (`docmap_plan.md`)**  
-  Must be generated and tracked at `<project root>/.agents/memory/<DRF-key>/docmap_plan.md` using the template defined in `./references/docmap_plan_tmpl.md`. Derive the key as described in "DRF memory folder" above.
+  Must use `./references/docmap_plan_tmpl.md` when creating or updating `<project root>/.agents/memory/<DRF-key>/docmap_plan.md`. Derive the key as described in "DRF memory folder" above.
 
-The skill must fill these templates with actual repository data.
+- **Indexing Plan Log (`docmap_plan_log.md`)**
+  Must use `./references/docmap_plan_log_tmpl.md` when the log does not exist and must be created. Append to an existing log without loading the template solely for that append.
+
+- **Agent Guidance (`AGENTS.md`)**
+  Must use `./references/agents_tmpl.md` when adding or updating docmap guidance in the project-root `AGENTS.md`.
+
+Fill the templates used with actual repository data.
 
 ### Root Index Requirements
 The root `DOCMAP.md` at each Designated Root Folder **must include a section** explaining:
