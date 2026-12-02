@@ -57,7 +57,7 @@ When heuristic scanning is used:
 - Any heuristic-selected file that contradicts DOCMAPS must be discarded.
 
 ### Mandatory File-Selection Pipeline
-You must follow this pipeline exactly:
+The pipeline below is not applicable while generating or updating DOCMAPS/navigation maps. All other tasks, You must follow this pipeline exactly:
 
 Step 1 — DOCMAPS Primary Selection
 Identify candidate files based solely on DOCMAPS descriptions.
