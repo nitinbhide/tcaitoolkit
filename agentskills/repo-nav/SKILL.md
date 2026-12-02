@@ -487,8 +487,8 @@ View : UserPosts
   2. Use that script output and the relevant `docmap.md` as the input set for index generation in each folder; do not list the folder contents any other way.
   3. Generate file summaries. Extract metadata (semantic tags, TODO/FIXME/NOTE) while generating the file summary. File summary must be generated using the LLM summarization.
   4. Generate folder summary.
-  5. Use the template as per `./references/folderdocmap_tmpl.md` to generate this folder’s `docmap.md`, and write it immediately to that folder's own location on disk. Do not defer this write and do not redirect it to a staged or cached location — every folder gets its own written `docmap.md` regardless of how small it is; the Small-Folder Docmap Merge rule is applied later, in step 6, not here.
-  6. **Use the 'subagent' to generate and execute steps for individual folder.**
+  5. Use the template as per `./references/folderdocmap_tmpl.md` to generate this folder’s `docmap.md`, and write it immediately to that folder's own location on disk. Do not defer this write and do not redirect it to a staged or cached location. Every folder gets its own written `docmap.md` regardless of how small it is; the Small-Folder Docmap Merge rule is applied later, in step 6, not here.
+  6. **Use the 'subagent' to generate and execute steps for individual folder.** Use as many parallel subagents as possible to speedup the process.
 6. Only after every folder in the current DRF's subtree has a `docmap.md` written to its real source folder, perform the Small-Folder Docmap Merge rule as a single post-processing pass: evaluate entry counts deepest-folder-first and merge eligible folders into their parents as described in "Small-Folder Docmap Merge" and "Incremental Update Rules".
 7. Skip dependency graph generation for now.
 8. Generate the **Specialized Repository Navigation Maps** at the current DRF. 
