@@ -1,6 +1,6 @@
 <#
 .SYNOPSIS
-Lists directories containing repository files in a Markdown table.
+Lists directories containing repository files or their ancestors in a Markdown table.
 
 .DESCRIPTION
 Uses the same file inventory and rules as filelist.ps1 (ripgrep discovery,
@@ -42,6 +42,20 @@ foreach ($file in $files) {
             $folderCounts[$folder] = 0
         }
         $folderCounts[$folder]++
+    }
+}
+
+foreach ($folder in @($folderCounts.Keys)) {
+    if ($folder -eq $resolvedPath) {
+        continue
+    }
+
+    $parent = [System.IO.Directory]::GetParent($folder)
+    while ($null -ne $parent -and $parent.FullName -ne $resolvedPath) {
+        if (-not $folderCounts.ContainsKey($parent.FullName)) {
+            $folderCounts[$parent.FullName] = 0
+        }
+        $parent = $parent.Parent
     }
 }
 

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Lists directories containing repository files in a Markdown table.
+# Lists directories containing repository files or their ancestors in a Markdown table.
 #
 # Usage:
 #   ./dirlist.sh [path] [output-file] [-Glob glob] [-Recurse]
@@ -71,6 +71,13 @@ if [[ -n "$files" ]]; then
     fi
   done <<< "$files"
 fi
+
+for folder in "${!folder_counts[@]}"; do
+  while [[ "$folder" != "$resolved_path" ]]; do
+    folder="$(dirname -- "$folder")"
+    folder_counts["$folder"]="${folder_counts["$folder"]:-0}"
+  done
+done
 
 folder_counts["$resolved_path"]="${folder_counts["$resolved_path"]:-0}"
 
