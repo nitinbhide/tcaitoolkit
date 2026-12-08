@@ -3,6 +3,9 @@
 ## Documents of Agent Skills
 Implementation of these specification and design documents are in folder `/agentskills`
 
+### Skill installation scripts (instskill.bat and instskill.sh)
+- `./agentskills/instkill-spec.md` contains the specification for installation scripts (`instskill.bat` for Windows and `instskill.sh` for Linux). These scripts are used to install the Thinking Craftsman Agent skill for user project.
+
 ### `repo-nav` agent skill.
 
 The implementation of skill is in folder `/agentskills/repo-nav/`
