@@ -49,7 +49,13 @@ $docMapPattern = '(?ms)^\s*-\s*`(?<file>(?![^`]+/docmap\.md`)(?![^`/]+_MAP\.md`)
 $docMapReplacement = '${file}' + [char]9 + '${size}'
 
 $docMapMatches = if ($docMapMissing) { @() } else {
-    @(& rg --pcre2 -U -N -o --replace $docMapReplacement $docMapPattern $resolvedDocMapPath)
+    $searchResults = @(& rg --pcre2 -U -N -o --replace $docMapReplacement $docMapPattern $resolvedDocMapPath)
+    # ripgrep exit code 0 means a match was found, 1 means no match was found,
+    # and anything greater than 1 indicates an actual error.    
+    if ($LASTEXITCODE -gt 1) {
+        throw "ripgrep failed while parsing '$resolvedDocMapPath'."
+    }
+    $searchResults
 }
 
 $recordedFiles = @{}
@@ -191,7 +197,7 @@ if ($Debug) {
 
 if (-not $changes) {
     Write-Host "No changed files detected for $resolvedDocMapPath"
-    return
+    exit 0
 }
 
 $markdownRows = @(
@@ -204,3 +210,4 @@ foreach ($change in ($changes | Sort-Object File)) {
 }
 
 $markdownRows | ForEach-Object { Write-Host $_ }
+exit 0

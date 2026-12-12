@@ -65,13 +65,23 @@ declare -a docmap_entries=()
 docmap_pattern='(?ms)^\s*-\s*`(?<file>(?![^`]+/docmap\.md`)(?![^`/]+_MAP\.md`)[^`]+)`(?:(?:[^\r\n]*?\(\s*Size\s*:\s*)|(?:(?!^\s*-\s*`).)*?^\s*-\s*Size\s*:\s*)(?<size>[0-9][0-9,]*)(?:\s+bytes|(?=\s*\)))'
 docmap_replacement='${file}'$'\t''${size}'
 
+docmap_matches=''
+if [[ "$docmap_missing" != true ]]; then
+  rg_status=0
+  docmap_matches="$(rg --pcre2 -U -N -o --replace "$docmap_replacement" "$docmap_pattern" "$resolved_docmap_path")" || rg_status=$?
+  if (( rg_status > 1 )); then
+    echo "ripgrep failed while parsing '$resolved_docmap_path'." >&2
+    exit "$rg_status"
+  fi
+fi
+
 while IFS=$'\t' read -r normalized size; do
   [[ -z "$normalized" ]] && continue
   normalized="${normalized//\\//}"
   size="${size//,/}"
   recorded_files["$normalized"]="$size"
   docmap_entries+=("$normalized:$size")
-done < <(if [[ "$docmap_missing" == true ]]; then :; else rg --pcre2 -U -N -o --replace "$docmap_replacement" "$docmap_pattern" "$resolved_docmap_path"; fi)
+done <<< "$docmap_matches"
 
 declare -A live_files=()
 
@@ -179,3 +189,4 @@ echo "| --- | ---: | ---: | --- |"
 printf '%s\n' "${changes[@]}" | sort -t'|' -k1,1 | while IFS='|' read -r file docmap_size actual_size status; do
   printf '| %s | %s | %s | %s |\n' "$file" "$docmap_size" "$actual_size" "$status"
 done
+exit 0
