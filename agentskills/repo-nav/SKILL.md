@@ -92,7 +92,7 @@ A **Designated Root Folder (DRF)** is the logical root for one indexing run: it 
 - **Multiple DRFs:** Treat each DRF as an independent indexing run, scoped strictly to its own subtree, with its own `<project root>/.agents/memory/<DRF-key>/docmap_plan.md`, root `DOCMAP.md`, and Specialized Repository Navigation Maps. Never read or write into a sibling DRF's subtree while processing another DRF. After all selected DRFs are complete, create or update the repository-root overview `DOCMAP.md` to connect their maps.
 - **Confirm before starting:** Always confirm the DRF(s) for the current run with the user before generating the indexing operation plan. If unspecified, state that the physical repository top will be used as the default DRF.
 - **Root Protection:** A DRF's own `DOCMAP.md` is never merged into a parent folder's docmap, even below the small-folder merge threshold, and even when the DRF is not the physical repository top.
-- **Folders outside any DRF:** The navigation maps should be confined to the DRF's subtree. Folders outside every designated DRF's subtree are out of scope for navigation maps generation.
+- **Folders outside any DRF:** The navigation maps generation should be confined to the DRF's subtree. Folders outside every designated DRF's subtree are out of scope for navigation maps generation and their docmaps should not be modified.
 
 ## Run Mode Detection
 
