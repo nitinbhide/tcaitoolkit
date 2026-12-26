@@ -225,4 +225,6 @@ uv.lock
 # SWE-Bench evaluation for repo-nav
 src/reponavbench/**/benchmark/
 src/reponavbench/**/repo/
+src/reponavbench/**/clone/
+src/reponavbench/**/repo_nav/
 src/reponavbench/.python-version
