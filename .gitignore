@@ -221,3 +221,8 @@ __marimo__/
 agentskills/Agent Skills.md
 .agents/skills/*
 uv.lock
+
+# SWE-Bench evaluation for repo-nav
+src/reponavbench/benchmark/
+src/reponavbench/repo/
+src/reponavbench/.python-version
