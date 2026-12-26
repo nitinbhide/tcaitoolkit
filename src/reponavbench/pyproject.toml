@@ -1,0 +1,19 @@
+[project]
+name = "reponavbench"
+version = "0.1.0"
+description = "SWE-Bench evaluations for repo-nav skill"
+readme = "README.md"
+authors = [
+    { name = "Nitin Bhide", email = "nitinbhide@thinkingcraftsman.in" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "datasets>=5.2.0",
+]
+
+[project.scripts]
+reponavbench = "reponavbench:main"
+
+[build-system]
+requires = ["uv_build>=0.14.0,<0.15.0"]
+build-backend = "uv_build"
