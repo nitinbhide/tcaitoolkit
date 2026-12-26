@@ -223,6 +223,6 @@ agentskills/Agent Skills.md
 uv.lock
 
 # SWE-Bench evaluation for repo-nav
-src/reponavbench/benchmark/
-src/reponavbench/repo/
+src/reponavbench/**/benchmark/
+src/reponavbench/**/repo/
 src/reponavbench/.python-version
