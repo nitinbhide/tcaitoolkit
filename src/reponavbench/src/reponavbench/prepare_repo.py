@@ -3,13 +3,16 @@ import subprocess
 from pathlib import Path
 
 def prepareworktree(instance, clone_path, wt_path ):
+    print("Preparing worktree at:", wt_path)
 
-    if Path(wt_path).exists():
+    wt_path = Path(wt_path)
+                
+    if wt_path.exists():
             subprocess.run(
                 [
                     "git",
                     "-C",
-                    wt_path,
+                    str(wt_path),
                     "checkout",
                     "--detach",
                     instance["base_commit"]
@@ -17,16 +20,17 @@ def prepareworktree(instance, clone_path, wt_path ):
                 check=True
             )
     else:
-        Path(wt_path).parent.mkdir(parents=True, exist_ok=True)
+        #Path(wt_path).parent.mkdir(parents=True, exist_ok=True)
+        print("Creating worktree at:", wt_path)
         subprocess.run(
             [
                 "git",
                 "-C",
-                clone_path,
+                str(Path(clone_path)),
                 "worktree",
                 "add",
                 "--detach",
-                wt_path,
+                str(wt_path.absolute()),
                 instance["base_commit"]
             ],
             check=True
@@ -43,9 +47,9 @@ def prepare_repo():
         + ".git"
     )
 
-    clone_path = f"clone/{instance['repo']}"
-    wt_path = f"repo/{instance['repo']}"
-    wt_nav_path = f"repo_nav/{instance['repo']}"
+    clone_path = f"./clone/{instance['repo']}"
+    wt_path = f"./repo/{instance['repo']}"
+    wt_nav_path = f"./repo_nav/{instance['repo']}"
 
     if not Path(clone_path).exists():
         subprocess.run(
