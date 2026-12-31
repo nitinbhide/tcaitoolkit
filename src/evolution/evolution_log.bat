@@ -14,7 +14,10 @@ if "%~2"=="" (
     exit /b 2
 )
 
-git -C "%~dp0..\%~1" log --format=fuller --patch -- . > "%~2"
+echo Git commit messages and diffs for folder: %~1 > "%~2"
+echo. >> "%~2"
+
+git -C "%~1" log --format=fuller --patch -- . >> "%~2"
 if errorlevel 1 (
     echo Failed to read git history for "%~1". 1>&2
     exit /b 1
