@@ -6,7 +6,7 @@ read attached git commit message and diff file and generate evoluation log file.
 
 # Evolution of <folder name>
 
-Updated tile <last milestone date>
+Updated till <last milestone date>
 
 ## Milestone <milestone number> : <milestone date>
 <description of the mile stone>
